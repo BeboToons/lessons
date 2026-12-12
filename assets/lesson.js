@@ -31,7 +31,7 @@
     contentEl.hidden = true;
     gateEl.hidden = false;
     var link = document.getElementById('gate-login');
-    if (link) link.href = 'student.html?next=' + encodeURIComponent('/lesson.html?id=' + encodeURIComponent(id || ''));
+    if (link) link.href = 'student.html?next=' + encodeURIComponent('lesson.html?id=' + encodeURIComponent(id || ''));
   }
 
   if (!id) {

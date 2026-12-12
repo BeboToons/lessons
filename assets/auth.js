@@ -29,8 +29,10 @@
 
   APP.nextUrl = function () {
     var next = new URLSearchParams(location.search).get('next') || '';
-    if (next.charAt(0) === '/' && next.charAt(1) !== '/') return next;
-    return 'index.html';
+    if (!next) return 'index.html';
+    if (/^[a-zA-Z][a-zA-Z0-9+.-]*:/.test(next)) return 'index.html';
+    if (next.slice(0, 2) === '//') return 'index.html';
+    return next;
   };
 
   APP.mountAuthSlot = function (session) {
