@@ -1,16 +1,13 @@
 (function () {
-  var sb = window.supabase.createClient(window.APP_CONFIG.supabaseUrl, window.APP_CONFIG.supabaseKey);
+  var APP = window.APP;
+  var sb = APP.sb;
+  var esc = APP.esc;
   var all = [];
   var statusEl = document.getElementById('status');
   var gridEl = document.getElementById('grid');
   var subjectSel = document.getElementById('f-subject');
   var teacherSel = document.getElementById('f-teacher');
 
-  function esc(s) {
-    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
-      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
-    });
-  }
   function durationText(m) {
     if (!m) return '';
     if (m < 60) return m + ' دقيقة';
@@ -26,7 +23,7 @@
   function card(l) {
     var thumb = l.thumbnail_url
       ? '<img src="' + esc(l.thumbnail_url) + '" alt="' + esc(l.title) + '" loading="lazy">'
-      : '<div class="letter">' + esc((l.subject || 'د').trim().charAt(0)) + '</div>';
+      : '<div class="letter">' + esc((l.subject || 'ش').trim().charAt(0)) + '</div>';
     var dur = l.duration_minutes ? '<span class="dur">' + esc(durationText(l.duration_minutes)) + '</span>' : '';
     return '<a class="card" href="lesson.html?id=' + encodeURIComponent(l.id) + '">' +
       '<div class="thumb">' + thumb + dur + '</div>' +
@@ -61,20 +58,23 @@
     return out.sort(function (a, b) { return a.localeCompare(b, 'ar'); });
   }
 
-  sb.from('lessons')
-    .select('id,title,teacher,subject,duration_minutes,thumbnail_url,created_at')
-    .order('created_at', { ascending: false })
-    .then(function (res) {
-      if (res.error) {
-        statusEl.className = 'error-box';
-        statusEl.textContent = 'حصلت مشكلة في تحميل الدروس: ' + res.error.message;
-        return;
-      }
-      all = res.data || [];
-      fillSelect(subjectSel, unique('subject'), 'كل المواد');
-      fillSelect(teacherSel, unique('teacher'), 'كل المدرّسين');
-      render();
-    });
+  APP.session().then(function (session) {
+    APP.mountAuthSlot(session);
+    sb.from('lessons')
+      .select('id,title,teacher,subject,duration_minutes,thumbnail_url,created_at')
+      .order('created_at', { ascending: false })
+      .then(function (res) {
+        if (res.error) {
+          statusEl.className = 'error-box';
+          statusEl.textContent = 'حصلت مشكلة في تحميل الدروس: ' + res.error.message;
+          return;
+        }
+        all = res.data || [];
+        fillSelect(subjectSel, unique('subject'), 'كل المواد');
+        fillSelect(teacherSel, unique('teacher'), 'كل المدرّسين');
+        render();
+      });
+  });
 
   subjectSel.addEventListener('change', render);
   teacherSel.addEventListener('change', render);

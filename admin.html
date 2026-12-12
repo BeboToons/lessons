@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0f766e">
-<title>لوحة المدرّس · منصة الدروس</title>
+<title>لوحة المدرّس · الشناوي</title>
 <link rel="stylesheet" href="assets/styles.css">
 </head>
 <body>
 <header class="topbar">
   <div class="wrap">
-    <a class="brand" href="index.html"><span class="dot">د</span> منصة الدروس</a>
+    <a class="brand" href="index.html"><span class="dot">ش</span> الشناوي</a>
     <div class="top-actions">
       <a class="btn ghost small" href="index.html">الموقع</a>
       <button class="btn ghost small" id="logout-btn" hidden>خروج</button>
@@ -22,7 +22,7 @@
 
   <section id="login-view" class="login-card">
     <h1>دخول المدرّس</h1>
-    <p class="sub">سجّل دخولك عشان تضيف درس جديد.</p>
+    <p class="sub">سجّل دخولك عشان تضيف درس جديد وتشوف الطلبة.</p>
     <form id="login-form">
       <div class="form-row">
         <label for="email">البريد الإلكتروني</label>
@@ -35,9 +35,17 @@
       <div id="login-error" class="error-box" hidden></div>
       <button class="btn" type="submit" id="login-btn" style="width:100%">دخول</button>
     </form>
+    <p class="sub" style="margin:14px 0 0">طالب؟ <a href="student.html" style="color:#0b5d56;font-weight:700">دخول الطالب من هنا</a></p>
   </section>
 
   <section id="app-view" hidden>
+    <div class="panel">
+      <h2>الطلبة المسجلين <span id="student-count" class="count-badge">…</span></h2>
+      <div id="students-error" class="error-box" hidden></div>
+      <div id="students-empty" class="hint" hidden>لسه مفيش طلبة مسجلين. أول ما طالب يعمل حساب هتلاقيه هنا.</div>
+      <ul id="students-list" class="admin-list"></ul>
+    </div>
+
     <div class="panel">
       <h2>إضافة درس جديد</h2>
       <form id="lesson-form">
@@ -106,6 +114,7 @@
 
 <script src="assets/supabase-js.js"></script>
 <script src="assets/config.js"></script>
+<script src="assets/auth.js"></script>
 <script src="assets/admin.js"></script>
 </body>
 </html>

@@ -4,14 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0f766e">
-<title>منصة الدروس</title>
+<title>الشناوي · منصة دروس وشرح</title>
 <link rel="stylesheet" href="assets/styles.css">
 </head>
 <body>
 <header class="topbar">
   <div class="wrap">
-    <a class="brand" href="index.html"><span class="dot">د</span> منصة الدروس</a>
+    <a class="brand" href="index.html"><span class="dot">ش</span> الشناوي</a>
     <div class="top-actions">
+      <span id="auth-slot"></span>
       <a class="btn ghost small" href="admin.html">دخول المدرّس</a>
     </div>
   </div>
@@ -20,7 +21,7 @@
 <main class="wrap">
   <section class="hero">
     <h1>دروس وشرح من مدرّسين</h1>
-    <p>اختار المادة والمدرّس، واضغط على الدرس عشان تشوف الشرح والملفات.</p>
+    <p>سجّل بإيميلك، واختار المادة والمدرّس، واضغط على الدرس عشان تشوف الشرح والملفات.</p>
   </section>
 
   <section class="filters" aria-label="فلترة الدروس">
@@ -36,11 +37,12 @@
 
   <div id="status" class="loading">جاري تحميل الدروس…</div>
   <section id="grid" class="grid" aria-live="polite"></section>
-  <p class="footer">منصة الدروس · النسخة الأولى</p>
+  <p class="footer">الشناوي · منصة دروس وشرح</p>
 </main>
 
 <script src="assets/supabase-js.js"></script>
 <script src="assets/config.js"></script>
+<script src="assets/auth.js"></script>
 <script src="assets/catalogue.js"></script>
 </body>
 </html>
