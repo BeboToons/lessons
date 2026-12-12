@@ -168,3 +168,5 @@ textarea{resize:vertical;min-height:90px}
 .gate p{color:var(--muted);font-size:14px;margin:0 0 18px}
 .gate .btn{width:100%;margin-bottom:8px}
 .admin-item .t b[dir=ltr]{unicode-bidi:plaintext}
+
+[hidden]{display:none !important}
