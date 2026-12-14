@@ -46,7 +46,8 @@
     var path = Date.now() + '-' + Math.random().toString(36).slice(2, 8) + safeExt(file.name);
     var res = await sb.storage.from(bucket).upload(path, file, { cacheControl: '3600', upsert: false });
     if (res.error) throw new Error('رفع الملف فشل (' + file.name + '): ' + res.error.message);
-    return sb.storage.from(bucket).getPublicUrl(path).data.publicUrl;
+    if (bucket === 'thumbnails') return sb.storage.from(bucket).getPublicUrl(path).data.publicUrl;
+    return bucket + '/' + path;
   }
 
   // ---------- students ----------
